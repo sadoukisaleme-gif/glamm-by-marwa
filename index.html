@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./vendor/react.production.min.js"></script>
+<script src="./vendor/react-dom.production.min.js"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -21,9 +23,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Glamm by Marwa, make-up artist : maquillage mariée, soirée, shooting et cours d'auto-maquillage, sur rendez-vous.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,700&amp;family=Jost:wght@300;400;500&amp;display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:#0a0a0a;color:#f5f5f5;font-family:'Jost',sans-serif;-webkit-font-smoothing:antialiased}
@@ -50,7 +50,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
   <!-- NAV -->
   <header style="position:sticky; top:0; z-index:50; background:rgba(10,10,10,.72); backdrop-filter:blur(14px) saturate(1.2); -webkit-backdrop-filter:blur(14px) saturate(1.2); border-bottom:1px solid rgba(245,245,245,.12);">
     <div style="max-width:1400px; margin:0 auto; padding:14px clamp(16px,4vw,48px); display:flex; align-items:center; justify-content:space-between; gap:24px;">
-      <a href="#top" aria-label="Glamm by Marwa — accueil" style="display:flex; align-items:center;"><img src="assets/logo-blanc.png" alt="Glamm by Marwa" style="height:34px; width:auto; display:block;"></a>
+      <a href="#top" aria-label="Glamm by Marwa — accueil" style="display:flex; align-items:center;"><img src="assets/logo-blanc.webp" alt="Glamm by Marwa" style="height:34px; width:auto; display:block;"></a>
       <sc-if value="{{ isDesk }}" hint-placeholder-val="{{ true }}">
         <nav style="display:flex; gap:34px; font-family:'Jost',sans-serif; font-weight:500; font-size:11.5px; letter-spacing:.22em; text-transform:uppercase;">
           <a href="#prestations" style="color:#f5f5f5;" style-hover="color:#d9d9d9;">Prestations</a>
@@ -113,7 +113,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
               <span style="position:absolute; left:50%; top:7%; height:43%; width:1em; margin-left:-.5em; text-align:center; transform-origin:50% 100%; transform:{{ ch.rot }}; font-family:'Jost',sans-serif; font-weight:500; font-size:clamp(8px,.78vw,11px); line-height:1; color:#0a0a0a;">{{ ch.c }}</span>
             </sc-for>
           </div>
-          <img src="assets/logo-noir.png" alt="" style="width:52%; height:auto; display:block; animation:logoPulse 2.6s ease-in-out infinite;">
+          <img src="assets/logo-noir.webp" alt="" style="width:52%; height:auto; display:block; animation:logoPulse 2.6s ease-in-out infinite;">
         </div>
       </div>
     </div>
@@ -294,7 +294,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
               <span style="position:absolute; left:50%; top:7%; height:43%; width:1em; margin-left:-.5em; text-align:center; transform-origin:50% 100%; transform:{{ ch.rot }}; font-family:'Jost',sans-serif; font-weight:500; font-size:clamp(8px,.78vw,11px); line-height:1; color:#ffffff;">{{ ch.c }}</span>
             </sc-for>
           </div>
-          <img src="assets/logo-blanc.png" alt="Glamm by Marwa" style="width:52%; height:auto; display:block; animation:logoPulse 2.6s ease-in-out infinite;">
+          <img src="assets/logo-blanc.webp" alt="Glamm by Marwa" style="width:52%; height:auto; display:block; animation:logoPulse 2.6s ease-in-out infinite;">
         </div>
       </div>
 
@@ -348,7 +348,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
           <div style="display:flex; justify-content:space-between; gap:16px; padding:12px 0; font-size:15.5px;"><span>Dimanche</span><span style="color:#9a9a9a; border-bottom:1px dotted #d9d9d9;">à compléter</span></div>
         </div>
         <div style="grid-area:m; position:relative; min-height:360px; border-radius:10px; overflow:hidden; border:1px solid rgba(245,245,245,.12); background:#151515;">
-          <iframe title="Plan d'accès" src="{{ mapSrc }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="position:absolute; inset:0; width:100%; height:100%; border:0; filter:grayscale(1) invert(.9) contrast(.88) brightness(.9);"></iframe>
+          <sc-if value="{{ mapOn }}" hint-placeholder-val="{{ false }}"><iframe title="Plan d'accès" src="{{ mapSrc }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="position:absolute; inset:0; width:100%; height:100%; border:0; filter:grayscale(1) invert(.9) contrast(.88) brightness(.9);"></iframe></sc-if>
+          <sc-if value="{{ mapOff }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ showMap }}" style="position:absolute; inset:0; width:100%; height:100%; border:0; background:#151515; color:#f5f5f5; cursor:pointer; font:inherit; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:24px; text-align:center;"><span style="font-weight:500; font-size:12px; letter-spacing:.22em; text-transform:uppercase; border:1px solid rgba(245,245,245,.3); border-radius:999px; padding:14px 24px;">Afficher la carte</span><span style="font-size:13px; color:#9a9a9a;">Google Maps (dépose des cookies Google)</span></button></sc-if>
         </div>
       </div>
     </div>
@@ -357,7 +358,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
   <!-- FOOTER -->
   <footer style="border-top:1px solid rgba(245,245,245,.12); padding:clamp(56px,7vw,96px) 0 {{ footPad }};">
     <div style="max-width:1400px; margin:0 auto; padding:0 clamp(16px,4vw,48px);">
-      <img src="assets/logo-blanc.png" alt="" aria-hidden="true" style="display:block; width:100%; height:auto; opacity:.06; animation:blinkLogo 2.4s ease-in-out infinite;">
+      <img src="assets/logo-blanc.webp" alt="" aria-hidden="true" style="display:block; width:100%; height:auto; opacity:.06; animation:blinkLogo 2.4s ease-in-out infinite;">
       <div style="margin-top:clamp(40px,5vw,64px); padding-top:24px; border-top:1px solid rgba(245,245,245,.12); display:flex; flex-wrap:wrap; justify-content:space-between; gap:14px 32px; font-size:13.5px; color:#9a9a9a;">
         <span>© 2026 Glamm by Marwa — Make-up artist, {{ vVille }}</span>
         <div style="display:flex; flex-wrap:wrap; gap:14px 28px;">
@@ -380,7 +381,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;ville&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Nîmes&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;adresse&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;tel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;instagram&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;tiktok&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;glammbymarwa&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;snapchat&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;resa&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;depuis&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;}}">
 class Component extends DCLogic {
-  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1280, tab: 0, bar: false, hb: -1, wi: 0 };
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1280, tab: 0, bar: false, hb: -1, wi: 0, map: false };
 
   componentDidMount() {
     this.onR = () => { this.setState({ w: window.innerWidth }); this.onS && this.onS(); };
@@ -459,7 +460,9 @@ class Component extends DCLogic {
     const q = [c.adresse, c.ville].filter(Boolean).join(', ');
     const villeUp = (c.ville || '{Ville}').toUpperCase();
 
-const setV = (src) => (el) => { if (el && el.getAttribute('src') !== src) { el.src = src; el.play && el.play().catch(() => {}); } };
+    // Vidéos chargées à l'approche de l'écran, pas toutes à l'ouverture (ajout manuel, à réappliquer après un export Claude Design)
+    if (!this.vio && 'IntersectionObserver' in window) this.vio = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const v = e.target; this.vio.unobserve(v); v.src = v.dataset.src; v.play && v.play().catch(() => {}); }), { rootMargin: '400px 0px' });
+    const setV = (src) => (el) => { if (!el || el.dataset.src === src) return; el.dataset.src = src; if (this.vio) this.vio.observe(el); else { el.src = src; el.play && el.play().catch(() => {}); } };
     const presta = [
       { area: 'a', num: 'N°01', name: 'La mariée', video: 'assets/mariee.mp4', ph: 'Photo à venir — make-up mariée', desc: 'Essai en amont, maquillage du jour J, teint lumineux qui tient de la cérémonie à la soirée.', tags: [['Best-seller', true], ['Essai']] },
       { area: 'b', num: 'N°02', name: 'Glam soirée', video: 'assets/glam-soiree.mp4', ph: 'Photo à venir — glam soirée', desc: 'Teint travaillé, regard intense, faux-cils, pour un mariage, un gala ou une soirée.', tags: [['Événements']] },
@@ -521,6 +524,7 @@ const setV = (src) => (el) => { if (el && el.getAttribute('src') !== src) { el.s
       vDepuis: ph(c.depuis, 'Année'),
       resaHref, resaTarget: resaHref.startsWith('#') ? '_self' : '_blank',
       instaHref, telHref: c.intl ? 'tel:+' + c.intl : '#acces', waHref: c.intl ? 'https://wa.me/' + c.intl : '#acces',
+      mapOn: this.state.map, mapOff: !this.state.map, showMap: () => this.setState({ map: true }),
       mapsHref: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q || 'Glamm by Marwa'),
       mapSrc: 'https://maps.google.com/maps?q=' + encodeURIComponent(q || 'France') + '&z=' + (q ? 13 : 5) + '&output=embed',
       badgeText: 'GLAMM BY MARWA ✦ MAKE-UP ARTIST ✦ ' + villeUp + ' ✦ ',
