@@ -540,9 +540,10 @@ class Component extends DCLogic {
       tarifCols: isDesk ? '240px minmax(0,1fr)' : 'minmax(0,1fr)',
       tarifGap: isDesk ? '72px' : '28px',
       ctaCol: isDesk ? '2' : '1',
-      ctaTitle: ['Le grand jour approche ?', 'Une soirée en vue ?', 'Un shooting prévu ?', 'Envie d\'apprendre ?', 'Une touche en plus ?'][tab],
+      // Un texte par onglet de TABS, dans le même ordre
+      ctaTitle: ['Le grand jour approche ?', 'Une soirée en vue ?', 'Envie d\'apprendre ?', 'Une touche en plus ?'][tab],
       ctaLabel: 'Réserver · ' + TABS[tab].n,
-      ctaText: ['Un essai, un jour J : bloquez votre date.', 'Réservez votre glam pour le jour J.', 'Un maquillage pensé pour l\'objectif.', 'Choisissez votre cours, solo ou duo.', 'Faux-cils, sourcils : la finition parfaite.'][tab],
+      ctaText: ['Bloquez la date de votre jour J.', 'Réservez votre glam pour le jour J.', 'Les bons gestes et les bons produits pour votre visage.', 'Browlift : des sourcils structurés.'][tab],
       tabsPos: isDesk ? 'sticky' : 'static', tabsDir: isDesk ? 'column' : 'row', tabsGap: isDesk ? '10px' : '8px',
       tabsMargin: isDesk ? '0' : '0 calc(-1 * clamp(16px,4vw,48px))', tabsPad: isDesk ? '0' : '0 clamp(16px,4vw,48px) 4px',
       listCols: w >= 1180 ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1fr)',
