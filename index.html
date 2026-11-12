@@ -233,8 +233,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
                 </sc-if>
               </div>
               <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px; font-weight:500; font-size:12px; letter-spacing:.18em; text-transform:uppercase; font-variant-numeric:tabular-nums; white-space:nowrap;">
-                <span style="color:#d9d9d9; font-size:14px;">— €</span>
-                <span style="color:#9a9a9a;">— min</span>
+                <span style="color:#d9d9d9; font-size:14px;">{{ it.p }}</span>
+                <sc-if value="{{ it.hasDur }}" hint-placeholder-val="{{ false }}"><span style="color:#9a9a9a;">{{ it.dur }}</span></sc-if>
               </div>
             </div>
           </sc-for>
@@ -328,7 +328,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
       <div data-reveal="" style="margin-top:clamp(48px,6vw,80px); display:grid; grid-template-columns:{{ accesCols }}; grid-template-areas:{{ accesAreas }}; gap:14px;">
         <div style="grid-area:a; background:#151515; border:1px solid rgba(245,245,245,.12); border-radius:10px; padding:28px; display:flex; flex-direction:column; gap:14px;">
           <span style="font-weight:500; font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:#9a9a9a;">Adresse</span>
-          <div style="font-family:'Cormorant Garamond',serif; font-size:30px; line-height:1.1; color:#f5f5f5;">{{ vAdresse }}<br>{{ vVille }}</div>
+          <div style="font-family:'Cormorant Garamond',serif; font-size:30px; line-height:1.1; color:#f5f5f5;">{{ vAdresse }}<br>{{ vCpVille }}</div>
           <span style="font-size:14.5px; color:#9a9a9a;">Déplacement à domicile possible</span>
           <a href="{{ mapsHref }}" target="_blank" rel="noopener" style="margin-top:auto; align-self:flex-start; border:1px solid rgba(245,245,245,.3); color:#f5f5f5; border-radius:999px; padding:11px 18px; font-weight:500; font-size:11px; letter-spacing:.2em; text-transform:uppercase;" style-hover="border-color:#d9d9d9; color:#d9d9d9;">Itinéraire ↗</a>
         </div>
@@ -343,9 +343,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
         </div>
         <div style="grid-area:c; background:#151515; border:1px solid rgba(245,245,245,.12); border-radius:10px; padding:28px; display:flex; flex-direction:column; gap:6px;">
           <span style="font-weight:500; font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:#9a9a9a; margin-bottom:8px;">Horaires</span>
-          <div style="display:flex; justify-content:space-between; gap:16px; padding:12px 0; border-bottom:1px solid rgba(245,245,245,.12); font-size:15.5px;"><span>Lundi–Vendredi</span><span style="color:#9a9a9a; border-bottom:1px dotted #d9d9d9;">à compléter</span></div>
-          <div style="display:flex; justify-content:space-between; gap:16px; padding:12px 0; border-bottom:1px solid rgba(245,245,245,.12); font-size:15.5px;"><span>Samedi</span><span style="color:#9a9a9a; border-bottom:1px dotted #d9d9d9;">à compléter</span></div>
-          <div style="display:flex; justify-content:space-between; gap:16px; padding:12px 0; font-size:15.5px;"><span>Dimanche</span><span style="color:#9a9a9a; border-bottom:1px dotted #d9d9d9;">à compléter</span></div>
+          <div style="display:flex; flex-direction:column; gap:6px; padding:12px 0; font-size:15.5px;"><span>Sur rendez-vous uniquement</span><span style="color:#9a9a9a; font-size:14.5px;">Créneaux ouverts une semaine à un mois à l’avance.</span></div>
         </div>
         <div style="grid-area:m; position:relative; min-height:360px; border-radius:10px; overflow:hidden; border:1px solid rgba(245,245,245,.12); background:#151515;">
           <sc-if value="{{ mapOn }}" hint-placeholder-val="{{ false }}"><iframe title="Plan d'accès" src="{{ mapSrc }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="position:absolute; inset:0; width:100%; height:100%; border:0; filter:grayscale(1) invert(.9) contrast(.88) brightness(.9);"></iframe></sc-if>
@@ -379,7 +377,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
   </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;ville&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Nîmes&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;adresse&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;tel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;instagram&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;tiktok&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;glammbymarwa&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;snapchat&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;resa&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;depuis&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;ville&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Nîmes&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;adresse&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;206 rue Henri Moissant&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;cp&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;30000&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;tel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;instagram&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;tiktok&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;glammbymarwa&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;snapchat&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;resa&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;depuis&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;2025&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;}}">
 class Component extends DCLogic {
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1280, tab: 0, bar: false, hb: -1, wi: 0, map: false };
 
@@ -429,7 +427,7 @@ class Component extends DCLogic {
     const tel = s(p.tel);
     const digits = tel.replace(/\D/g, '');
     const intl = digits.startsWith('0') ? '33' + digits.slice(1) : digits;
-    return { tiktok: s(p.tiktok ?? 'glammbymarwa').replace(/^@/, ''), snap: s(p.snapchat).replace(/^@/, ''), ville: s(p.ville ?? 'Nîmes'), adresse: s(p.adresse), tel, intl, insta, resa: s(p.resa), depuis: s(p.depuis) };
+    return { tiktok: s(p.tiktok ?? 'glammbymarwa').replace(/^@/, ''), snap: s(p.snapchat).replace(/^@/, ''), ville: s(p.ville ?? 'Nîmes'), adresse: s(p.adresse), cp: s(p.cp ?? '30000'), tel, intl, insta, resa: s(p.resa), depuis: s(p.depuis) };
   }
 
   meta() {
@@ -441,7 +439,7 @@ class Component extends DCLogic {
       '@context': 'https://schema.org', '@type': 'BeautySalon', name: 'Glamm by Marwa',
       description: 'Make-up artist : maquillage mariée, soirée et événements, shooting, cours d\'auto-maquillage.',
       logo: new URL('assets/logo-noir.png', location.href).href,
-      address: { '@type': 'PostalAddress', streetAddress: c.adresse || undefined, addressLocality: c.ville || undefined, addressCountry: 'FR' },
+      address: { '@type': 'PostalAddress', streetAddress: c.adresse || undefined, postalCode: c.cp || undefined, addressLocality: c.ville || undefined, addressCountry: 'FR' },
       telephone: c.intl ? '+' + c.intl : undefined,
       areaServed: c.ville ? { '@type': 'City', name: c.ville } : undefined,
       sameAs: c.insta ? ['https://www.instagram.com/' + c.insta] : undefined,
@@ -457,7 +455,7 @@ class Component extends DCLogic {
 
     const instaHref = c.insta ? 'https://www.instagram.com/' + c.insta : '#acces';
     const resaHref = c.resa || (c.insta ? 'https://ig.me/m/' + c.insta : '#reserver');
-    const q = [c.adresse, c.ville].filter(Boolean).join(', ');
+    const q = [c.adresse, [c.cp, c.ville].filter(Boolean).join(' ')].filter(Boolean).join(', ');
     const villeUp = (c.ville || '{Ville}').toUpperCase();
 
     // Vidéos chargées à l'approche de l'écran, pas toutes à l'ouverture (ajout manuel, à réappliquer après un export Claude Design)
@@ -476,12 +474,12 @@ class Component extends DCLogic {
       tags: p.tags.map(([label, gold]) => ({ label, bg: gold ? '#d9d9d9' : 'rgba(10,10,10,.5)', fg: gold ? '#0a0a0a' : '#f5f5f5', bd: gold ? '#d9d9d9' : 'rgba(245,245,245,.3)' })),
     }));
 
+    // Tarifs fournis par Marwa le 12/11/2026 ; durées et intitulés des 2 formules mariée à venir
     const TABS = [
-      { n: 'Mariée', items: [{ t: 'Essai mariée' }, { t: 'Maquillage mariée jour J' }, { t: 'Forfait essai + jour J', b: 'Coup de cœur' }, { t: 'Retouches sur place' }, { t: 'Mère de la mariée / témoin' }] },
-      { n: 'Soirée & événements', items: [{ t: 'Maquillage soirée' }, { t: 'Glam full', d: 'Teint, regard intense, faux-cils', b: 'Signature' }, { t: 'Maquillage henné / fiançailles' }, { t: 'Maquillage invitée' }, { t: 'Groupe', d: 'À partir de 3 personnes' }] },
-      { n: 'Shooting', items: [{ t: 'Maquillage photo' }, { t: 'Maquillage vidéo / clip' }] },
-      { n: 'Cours', items: [{ t: 'Cours d\'auto-maquillage solo' }, { t: 'Cours en duo' }] },
-      { n: 'Extras', items: [{ t: 'Pose de faux-cils en bande' }, { t: 'Restructuration sourcils' }] },
+      { n: 'Mariée', items: [{ t: 'Maquillage mariée', d: 'Deux formules : 100 € ou 125 €', p: 'dès 100 €' }, { t: 'Accompagnement soirée / mariage', p: '250 €' }] },
+      { n: 'Soirée & événements', items: [{ t: 'Maquillage invité simple', p: '60 €' }, { t: 'Maquillage invité chargé', p: '70 €' }] },
+      { n: 'Cours', items: [{ t: 'Cours d\'auto-maquillage', p: '150 €' }] },
+      { n: 'Extras', items: [{ t: 'Browlift', p: '40 €' }] },
     ];
     const tabs = TABS.map((t, i) => {
       const a = i === tab;
@@ -496,7 +494,7 @@ class Component extends DCLogic {
         pad: isDesk ? '18px 26px' : '14px 22px',
       };
     });
-    const items = TABS[tab].items.map((it) => ({ ...it, hasB: !!it.b, hasD: !!it.d }));
+    const items = TABS[tab].items.map((it) => ({ ...it, hasB: !!it.b, hasD: !!it.d, hasDur: !!it.dur }));
 
     const BOOK = [
       ['Avant / après', 'assets/book-4.mp4', true], ['Avant / après', 'assets/book-2.mp4'], ['Avant / après', 'assets/book-3.mp4'], ['Avant / après', 'assets/book-1.mp4', true],
@@ -517,7 +515,7 @@ class Component extends DCLogic {
       tiktokHref: c.tiktok ? 'https://www.tiktok.com/@' + c.tiktok : '#book',
       snapHref: c.snap ? 'https://www.snapchat.com/add/' + c.snap : '#book',
       socialWord: React.createElement('span', { key: this.state.wi, style: { display: 'inline-block', color: '#ffffff', borderBottom: '1px solid rgba(255,255,255,.5)', animation: 'wordIn .7s cubic-bezier(.2,.7,.2,1) both', transformOrigin: '50% 100%' } }, ['Instagram', 'TikTok', 'Snapchat'][this.state.wi]),
-      vVille: ph(c.ville, 'Ville'), vAdresse: ph(c.adresse, 'Adresse à compléter'),
+      vVille: ph(c.ville, 'Ville'), vAdresse: ph(c.adresse, 'Adresse à compléter'), vCpVille: ph([c.cp, c.ville].filter(Boolean).join(' '), 'Ville'),
       vTel: ph(c.tel, '06 00 00 00 00'), vTelDark: ph(c.tel, 'Téléphone', true),
       vInsta: ph(c.insta ? '@' + c.insta : '', '@instagram'), vInstaDark: ph(c.insta ? '@' + c.insta : '', '@instagram', true),
       vTiktokDark: ph('', '@TikTok', true), vSnapDark: ph(c.snap ? '@' + c.snap : '', '@snapchat', true),
