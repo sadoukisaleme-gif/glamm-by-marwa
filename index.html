@@ -102,7 +102,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
         </div>
       </div>
 
-      <div style="position:relative; width:100%; max-width:min(560px, calc((100svh - 150px) * .5625)); min-width:0; justify-self:center; animation:rise 1.3s cubic-bezier(.2,.7,.2,1) .5s both;">
+      <div style="position:relative; width:100%; max-width:min(560px, calc((100svh - 150px) * .5625)); min-width:0; justify-self:center; order:{{ heroMediaOrder }}; animation:rise 1.3s cubic-bezier(.2,.7,.2,1) .5s both;">
         <div aria-hidden="true" style="position:absolute; left:50%; top:50%; width:118%; height:112%; border-radius:50% 50% 24px 24px / 30% 30% 24px 24px; background:radial-gradient(closest-side, rgba(255,255,255,.95), rgba(255,255,255,.45) 50%, rgba(255,255,255,0) 100%); filter:blur(30px); pointer-events:none; animation:glowBounce 3.2s ease-in-out infinite;"></div>
         <div style="position:relative; aspect-ratio:9/16; transform:rotate(2deg); border-radius:50% 50% 10px 10px / 28.125% 28.125% 10px 10px; overflow:hidden; border:1px solid rgba(245,245,245,.12); background:#151515; -webkit-mask-image:-webkit-radial-gradient(white, black);">
           <video src="assets/hero-v2.mp4" autoplay="" muted="" loop="" playsinline="" preload="auto" aria-label="Glamm by Marwa — make-up en vidéo" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;"></video>
@@ -531,6 +531,7 @@ class Component extends DCLogic {
       band2: ('SUR RENDEZ-VOUS ✦ ' + villeUp + ' ✦ GLAMM BY MARWA ✦ ').repeat(4),
       marwaCols: isDesk ? 'minmax(0,.8fr) minmax(0,1.2fr)' : 'minmax(0,1fr)',
       heroCols: isDesk ? 'minmax(0,1.1fr) minmax(0,.9fr)' : 'minmax(0,1fr)',
+      heroMediaOrder: isDesk ? '0' : '-1', // mobile/tablette : vidéo avant le texte
       h1Size: isDesk ? 'min(7vw, 11.5vh, 128px)' : 'min(14.5vw, 96px)',
       presta,
       presCols: isDesk ? 'repeat(3,minmax(0,1fr))' : (isTab ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1fr)'),
