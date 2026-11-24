@@ -474,12 +474,12 @@ class Component extends DCLogic {
       tags: p.tags.map(([label, gold]) => ({ label, bg: gold ? '#d9d9d9' : 'rgba(10,10,10,.5)', fg: gold ? '#0a0a0a' : '#f5f5f5', bd: gold ? '#d9d9d9' : 'rgba(245,245,245,.3)' })),
     }));
 
-    // Tarifs fournis par Marwa le 12/11/2026 ; durées et intitulés des 2 formules mariée à venir
+    // Tarifs alignés sur Planity le 24/11/2026 ; durées des maquillages non affichées (30 min par défaut sur Planity, à confirmer)
     const TABS = [
-      { n: 'Mariée', items: [{ t: 'Maquillage mariée', d: 'Deux formules : 100 € ou 125 €', p: 'dès 100 €' }, { t: 'Accompagnement soirée / mariage', p: '250 €' }] },
-      { n: 'Soirée & événements', items: [{ t: 'Maquillage invité simple', p: '60 €' }, { t: 'Maquillage invité chargé', p: '70 €' }] },
-      { n: 'Cours', items: [{ t: 'Cours d\'auto-maquillage', p: '150 €' }] },
-      { n: 'Extras', items: [{ t: 'Browlift', p: '40 €' }] },
+      { n: 'Mariée', items: [{ t: 'Essai maquillage mariée', p: '100 €' }, { t: 'Maquillage mariée', p: '125 €' }, { t: 'Pack mariée · Accompagnement prestige', p: '300 €' }] },
+      { n: 'Soirée & événements', items: [{ t: 'Maquillage invitée', p: '60 €' }] },
+      { n: 'Cours', items: [{ t: 'Cours d\'auto-maquillage en individuel', p: '150 €', dur: '4 h' }, { t: 'Cours d\'auto-maquillage entre copines', d: 'Pour 2 personnes', p: '250 €', dur: '4 h' }] },
+      { n: 'Regard', items: [{ t: 'Browlift', p: '40 €', dur: '1 h 30' }, { t: 'Lash lifting', d: 'Rehaussement de cils. Réservation par téléphone uniquement : 06 12 98 44 56', p: '40 €', dur: '30 min' }] },
     ];
     const tabs = TABS.map((t, i) => {
       const a = i === tab;
@@ -544,7 +544,7 @@ class Component extends DCLogic {
       // Un texte par onglet de TABS, dans le même ordre
       ctaTitle: ['Le grand jour approche ?', 'Une soirée en vue ?', 'Envie d\'apprendre ?', 'Une touche en plus ?'][tab],
       ctaLabel: 'Réserver · ' + TABS[tab].n,
-      ctaText: ['Bloquez la date de votre jour J.', 'Réservez votre glam pour le jour J.', 'Les bons gestes et les bons produits pour votre visage.', 'Browlift : des sourcils structurés.'][tab],
+      ctaText: ['Bloquez la date de votre jour J.', 'Réservez votre glam pour le jour J.', 'Les bons gestes et les bons produits pour votre visage.', 'Browlift et rehaussement de cils, pour un regard net.'][tab],
       tabsPos: isDesk ? 'sticky' : 'static', tabsDir: isDesk ? 'column' : 'row', tabsGap: isDesk ? '10px' : '8px',
       tabsMargin: isDesk ? '0' : '0 calc(-1 * clamp(16px,4vw,48px))', tabsPad: isDesk ? '0' : '0 clamp(16px,4vw,48px) 4px',
       listCols: w >= 1180 ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1fr)',
