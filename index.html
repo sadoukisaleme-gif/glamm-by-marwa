@@ -301,9 +301,9 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
       <a data-reveal="" href="{{ resaHref }}" target="{{ resaTarget }}" rel="noopener" style="display:block; margin-top:clamp(40px,5vw,64px); padding-bottom:10px; font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:400; font-size:clamp(84px,15vw,172px); line-height:1; color:#0a0a0a; background-image:linear-gradient(#0a0a0a,#0a0a0a); background-repeat:no-repeat; background-position:0 100%; background-size:0% 2px; transition:background-size .9s cubic-bezier(.2,.7,.2,1);" style-hover="background-size:100% 2px; color:#0a0a0a;">Réserver →</a>
       <div data-reveal="" style="margin-top:24px; display:flex; flex-wrap:wrap; gap:12px 36px; font-weight:500; font-size:13px; letter-spacing:.2em; text-transform:uppercase;">
         <a href="{{ telHref }}" style="color:#0a0a0a; font-variant-numeric:tabular-nums;" style-hover="color:#0a0a0a; opacity:.7;">{{ vTelDark }}</a>
-        <a href="{{ instaHref }}" target="_blank" rel="noopener" style="color:#0a0a0a;" style-hover="color:#0a0a0a; opacity:.7;">{{ vInstaDark }}</a>
-        <a href="{{ tiktokHref }}" target="_blank" rel="noopener" style="color:#0a0a0a;" style-hover="color:#0a0a0a; opacity:.7;">{{ vTiktokDark }}</a>
-        <a href="{{ snapHref }}" target="_blank" rel="noopener" style="color:#0a0a0a;" style-hover="color:#0a0a0a; opacity:.7;">{{ vSnapDark }}</a>
+        <a href="{{ instaHref }}" target="_blank" rel="noopener" style="color:#0a0a0a;" style-hover="color:#0a0a0a; opacity:.7;">Instagram ↗</a>
+        <a href="{{ tiktokHref }}" target="_blank" rel="noopener" style="color:#0a0a0a;" style-hover="color:#0a0a0a; opacity:.7;">TikTok ↗</a>
+        <a href="{{ snapHref }}" target="_blank" rel="noopener" style="color:#0a0a0a;" style-hover="color:#0a0a0a; opacity:.7;">Snapchat ↗</a>
       </div>
 
       <div data-reveal="" style="margin-top:clamp(56px,7vw,96px); display:grid; grid-template-columns:{{ stepCols }}; gap:14px;">
@@ -517,8 +517,7 @@ class Component extends DCLogic {
       socialWord: React.createElement('span', { key: this.state.wi, style: { display: 'inline-block', color: '#ffffff', borderBottom: '1px solid rgba(255,255,255,.5)', animation: 'wordIn .7s cubic-bezier(.2,.7,.2,1) both', transformOrigin: '50% 100%' } }, ['Instagram', 'TikTok', 'Snapchat'][this.state.wi]),
       vVille: ph(c.ville, 'Ville'), vAdresse: ph(c.adresse, 'Adresse à compléter'), vCpVille: ph([c.cp, c.ville].filter(Boolean).join(' '), 'Ville'),
       vTel: ph(c.tel, '06 00 00 00 00'), vTelDark: ph(c.tel, 'Téléphone', true),
-      vInsta: ph(c.insta ? '@' + c.insta : '', '@instagram'), vInstaDark: ph(c.insta ? '@' + c.insta : '', '@instagram', true),
-      vTiktokDark: ph(c.tiktok ? '@' + c.tiktok : '', '@TikTok', true), vSnapDark: ph(c.snap ? '@' + c.snap : '', '@snapchat', true),
+      vInsta: ph(c.insta ? '@' + c.insta : '', '@instagram'),
       vDepuis: ph(c.depuis, 'Année'),
       resaHref, resaTarget: resaHref.startsWith('#') ? '_self' : '_blank',
       instaHref, telHref: c.intl ? 'tel:+' + c.intl : '#acces', waHref: c.intl ? 'https://wa.me/' + c.intl : '#acces',
