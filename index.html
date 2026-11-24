@@ -346,8 +346,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
           <div style="display:flex; flex-direction:column; gap:6px; padding:12px 0; font-size:15.5px;"><span>Sur rendez-vous uniquement</span><span style="color:#9a9a9a; font-size:14.5px;">Créneaux ouverts une semaine à un mois à l’avance.</span></div>
         </div>
         <div style="grid-area:m; position:relative; min-height:360px; border-radius:10px; overflow:hidden; border:1px solid rgba(245,245,245,.12); background:#151515;">
-          <sc-if value="{{ mapOn }}" hint-placeholder-val="{{ false }}"><iframe title="Plan d'accès" src="{{ mapSrc }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="position:absolute; inset:0; width:100%; height:100%; border:0; filter:grayscale(1) invert(.9) contrast(.88) brightness(.9);"></iframe></sc-if>
-          <sc-if value="{{ mapOff }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ showMap }}" style="position:absolute; inset:0; width:100%; height:100%; border:0; background:#151515; color:#f5f5f5; cursor:pointer; font:inherit; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:24px; text-align:center;"><span style="font-weight:500; font-size:12px; letter-spacing:.22em; text-transform:uppercase; border:1px solid rgba(245,245,245,.3); border-radius:999px; padding:14px 24px;">Afficher la carte</span><span style="font-size:13px; color:#9a9a9a;">Google Maps (dépose des cookies Google)</span></button></sc-if>
+          <iframe title="Plan d'accès" src="{{ mapSrc }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="position:absolute; inset:0; width:100%; height:100%; border:0; filter:grayscale(1) invert(.9) contrast(.88) brightness(.9);"></iframe>
         </div>
       </div>
     </div>
@@ -379,7 +378,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;ville&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Nîmes&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;adresse&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;206 rue Henri Moissant&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;cp&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;30000&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;tel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;06 12 98 44 56&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;instagram&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;glammbymarwa&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;tiktok&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;glammbymarwa&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;snapchat&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;glammbymarwa&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;resa&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://www.planity.com/glamm-by-marwa-30900-nimes&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;depuis&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;2025&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;}}">
 class Component extends DCLogic {
-  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1280, tab: 0, bar: false, hb: -1, wi: 0, map: false };
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1280, tab: 0, bar: false, hb: -1, wi: 0 };
 
   componentDidMount() {
     this.onR = () => { this.setState({ w: window.innerWidth }); this.onS && this.onS(); };
@@ -521,7 +520,6 @@ class Component extends DCLogic {
       vDepuis: ph(c.depuis, 'Année'),
       resaHref, resaTarget: resaHref.startsWith('#') ? '_self' : '_blank',
       instaHref, telHref: c.intl ? 'tel:+' + c.intl : '#acces', waHref: c.intl ? 'https://wa.me/' + c.intl : '#acces',
-      mapOn: this.state.map, mapOff: !this.state.map, showMap: () => this.setState({ map: true }),
       mapsHref: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q || 'Glamm by Marwa'),
       mapSrc: 'https://maps.google.com/maps?q=' + encodeURIComponent(q || 'France') + '&z=' + (q ? 13 : 5) + '&output=embed',
       badgeText: 'GLAMM BY MARWA ✦ MAKE-UP ARTIST ✦ ' + villeUp + ' ✦ ',
