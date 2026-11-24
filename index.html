@@ -88,16 +88,16 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
         </div>
         <div style="margin-top:clamp(20px,4.5vh,60px); padding-top:clamp(14px,2.5vh,28px); border-top:1px solid rgba(245,245,245,.12); display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; animation:rise 1s cubic-bezier(.2,.7,.2,1) 1.15s both;">
           <div style="display:flex; flex-direction:column; gap:6px;">
-            <span style="font-family:'Cormorant Garamond',serif; font-size:clamp(26px,2.6vw,36px); line-height:1; color:#f5f5f5;">{{ vDepuis }}</span>
-            <span style="font-weight:500; font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:#9a9a9a;">Depuis</span>
-          </div>
-          <div style="display:flex; flex-direction:column; gap:6px;">
-            <span style="font-family:'Cormorant Garamond',serif; font-size:clamp(26px,2.6vw,36px); line-height:1; color:#f5f5f5;">Mariées</span>
+            <span style="font-family:'Cormorant Garamond',serif; font-size:clamp(26px,2.6vw,36px); line-height:1; color:#f5f5f5; font-variant-numeric:lining-nums;">Mariées</span>
             <span style="font-weight:500; font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:#9a9a9a;">&amp; événements</span>
           </div>
           <div style="display:flex; flex-direction:column; gap:6px; min-width:0;">
-            <span style="font-family:'Cormorant Garamond',serif; font-size:clamp(26px,2.6vw,36px); line-height:1; color:#f5f5f5; overflow-wrap:anywhere;">{{ vVille }}</span>
+            <span style="font-family:'Cormorant Garamond',serif; font-size:clamp(26px,2.6vw,36px); line-height:1; color:#f5f5f5; font-variant-numeric:lining-nums; overflow-wrap:anywhere;">{{ vVille }}</span>
             <span style="font-weight:500; font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:#9a9a9a;">&amp; alentours</span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <span style="font-family:'Cormorant Garamond',serif; font-size:clamp(26px,2.6vw,36px); line-height:1; color:#f5f5f5; font-variant-numeric:lining-nums;">{{ vDepuis }}</span>
+            <span style="font-weight:500; font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:#9a9a9a;">Depuis</span>
           </div>
         </div>
       </div>
@@ -377,7 +377,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
   </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;ville&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Nîmes&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;adresse&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;206 rue Henri Moissant&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;cp&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;30000&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;tel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;instagram&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;tiktok&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;glammbymarwa&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;snapchat&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;resa&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;depuis&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;2025&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;ville&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Nîmes&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;adresse&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;206 rue Henri Moissant&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;cp&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;30000&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;tel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;06 12 98 44 56&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;instagram&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;tiktok&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;glammbymarwa&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;snapchat&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;resa&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://www.planity.com/glamm-by-marwa-30900-nimes&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;depuis&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;2025&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;}}">
 class Component extends DCLogic {
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1280, tab: 0, bar: false, hb: -1, wi: 0, map: false };
 
@@ -424,10 +424,10 @@ class Component extends DCLogic {
     const p = this.props;
     const s = (v) => (v == null ? '' : String(v).trim());
     const insta = s(p.instagram).replace(/^@/, '');
-    const tel = s(p.tel);
+    const tel = s(p.tel ?? '06 12 98 44 56');
     const digits = tel.replace(/\D/g, '');
     const intl = digits.startsWith('0') ? '33' + digits.slice(1) : digits;
-    return { tiktok: s(p.tiktok ?? 'glammbymarwa').replace(/^@/, ''), snap: s(p.snapchat).replace(/^@/, ''), ville: s(p.ville ?? 'Nîmes'), adresse: s(p.adresse), cp: s(p.cp ?? '30000'), tel, intl, insta, resa: s(p.resa), depuis: s(p.depuis) };
+    return { tiktok: s(p.tiktok ?? 'glammbymarwa').replace(/^@/, ''), snap: s(p.snapchat).replace(/^@/, ''), ville: s(p.ville ?? 'Nîmes'), adresse: s(p.adresse), cp: s(p.cp ?? '30000'), tel, intl, insta, resa: s(p.resa ?? 'https://www.planity.com/glamm-by-marwa-30900-nimes'), depuis: s(p.depuis) };
   }
 
   meta() {
@@ -442,7 +442,7 @@ class Component extends DCLogic {
       address: { '@type': 'PostalAddress', streetAddress: c.adresse || undefined, postalCode: c.cp || undefined, addressLocality: c.ville || undefined, addressCountry: 'FR' },
       telephone: c.intl ? '+' + c.intl : undefined,
       areaServed: c.ville ? { '@type': 'City', name: c.ville } : undefined,
-      sameAs: c.insta ? ['https://www.instagram.com/' + c.insta] : undefined,
+      sameAs: [c.insta ? 'https://www.instagram.com/' + c.insta : null, c.resa || null].filter(Boolean),
     };
     el.textContent = JSON.stringify(ld);
   }
@@ -474,12 +474,12 @@ class Component extends DCLogic {
       tags: p.tags.map(([label, gold]) => ({ label, bg: gold ? '#d9d9d9' : 'rgba(10,10,10,.5)', fg: gold ? '#0a0a0a' : '#f5f5f5', bd: gold ? '#d9d9d9' : 'rgba(245,245,245,.3)' })),
     }));
 
-    // Tarifs fournis par Marwa le 12/11/2026 ; durées et intitulés des 2 formules mariée à venir
+    // Tarifs alignés sur Planity le 24/11/2026 ; durées des maquillages non affichées (30 min par défaut sur Planity, à confirmer)
     const TABS = [
-      { n: 'Mariée', items: [{ t: 'Maquillage mariée', d: 'Deux formules : 100 € ou 125 €', p: 'dès 100 €' }, { t: 'Accompagnement soirée / mariage', p: '250 €' }] },
-      { n: 'Soirée & événements', items: [{ t: 'Maquillage invité simple', p: '60 €' }, { t: 'Maquillage invité chargé', p: '70 €' }] },
-      { n: 'Cours', items: [{ t: 'Cours d\'auto-maquillage', p: '150 €' }] },
-      { n: 'Extras', items: [{ t: 'Browlift', p: '40 €' }] },
+      { n: 'Mariée', items: [{ t: 'Essai maquillage mariée', p: '100 €' }, { t: 'Maquillage mariée', p: '125 €' }, { t: 'Pack mariée · Accompagnement prestige', p: '300 €' }] },
+      { n: 'Soirée & événements', items: [{ t: 'Maquillage invitée', p: '60 €' }] },
+      { n: 'Cours', items: [{ t: 'Cours d\'auto-maquillage en individuel', p: '150 €', dur: '4 h' }, { t: 'Cours d\'auto-maquillage entre copines', d: 'Pour 2 personnes', p: '250 €', dur: '4 h' }] },
+      { n: 'Regard', items: [{ t: 'Browlift', p: '40 €', dur: '1 h 30' }, { t: 'Lash lifting', d: 'Rehaussement de cils. Réservation par téléphone uniquement : 06 12 98 44 56', p: '40 €', dur: '30 min' }] },
     ];
     const tabs = TABS.map((t, i) => {
       const a = i === tab;
@@ -546,7 +546,7 @@ class Component extends DCLogic {
       // Un texte par onglet de TABS, dans le même ordre
       ctaTitle: ['Le grand jour approche ?', 'Une soirée en vue ?', 'Envie d\'apprendre ?', 'Une touche en plus ?'][tab],
       ctaLabel: 'Réserver · ' + TABS[tab].n,
-      ctaText: ['Bloquez la date de votre jour J.', 'Réservez votre glam pour le jour J.', 'Les bons gestes et les bons produits pour votre visage.', 'Browlift : des sourcils structurés.'][tab],
+      ctaText: ['Bloquez la date de votre jour J.', 'Réservez votre glam pour le jour J.', 'Les bons gestes et les bons produits pour votre visage.', 'Browlift et rehaussement de cils, pour un regard net.'][tab],
       tabsPos: isDesk ? 'sticky' : 'static', tabsDir: isDesk ? 'column' : 'row', tabsGap: isDesk ? '10px' : '8px',
       tabsMargin: '0', tabsPad: '0', tabsWrap: isDesk ? 'nowrap' : 'wrap', // mobile : onglets à la ligne, plus de défilement caché
       listCols: w >= 1180 ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1fr)',
