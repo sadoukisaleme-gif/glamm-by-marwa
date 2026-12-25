@@ -21,7 +21,7 @@
 <meta name="ext-resource-dependency" content="assets/book-4.mp4">
 <title>Glamm by Marwa — Maquilleuse mariée &amp; soirée</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Glamm by Marwa, make-up artist : maquillage mariée, soirée, shooting et cours d'auto-maquillage, sur rendez-vous.">
+<meta name="description" content="Glamm by Marwa, make-up artist : maquillage mariée et invitée, brow lift, rehaussement de cils et cours d'auto-maquillage, sur rendez-vous.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -54,10 +54,10 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
       <sc-if value="{{ isDesk }}" hint-placeholder-val="{{ true }}">
         <nav style="display:flex; gap:34px; font-family:'Jost',sans-serif; font-weight:500; font-size:11.5px; letter-spacing:.22em; text-transform:uppercase;">
           <a href="#prestations" style="color:#f5f5f5;" style-hover="color:#d9d9d9;">Prestations</a>
-          <a href="#tarifs" style="color:#f5f5f5;" style-hover="color:#d9d9d9;">Tarifs</a>
+          <a href="#tarifs" style="color:#f5f5f5;" style-hover="color:#d9d9d9;">Tarifs &amp; Réservation</a>
           <a href="#book" style="color:#f5f5f5;" style-hover="color:#d9d9d9;">Le book</a>
-          <a href="#reserver" style="color:#f5f5f5;" style-hover="color:#d9d9d9;">Réserver</a>
-          <a href="#acces" style="color:#f5f5f5;" style-hover="color:#d9d9d9;">Accès</a>
+          <a href="#marwa" style="color:#f5f5f5;" style-hover="color:#d9d9d9;">Qui suis-je</a>
+          <a href="#acces" style="color:#f5f5f5;" style-hover="color:#d9d9d9;">Me trouver</a>
         </nav>
       </sc-if>
       <a href="{{ resaHref }}" target="{{ resaTarget }}" rel="noopener" style="display:inline-flex; align-items:center; gap:10px; background:#d9d9d9; color:#0a0a0a; border-radius:999px; padding:11px 20px; font-weight:500; font-size:11.5px; letter-spacing:.2em; text-transform:uppercase; transition:background .3s;" style-hover="background:#ffffff; color:#0a0a0a;">
@@ -77,11 +77,9 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
           <span>Make-up artist — {{ vVille }}</span>
         </div>
         <h1 style="margin:clamp(14px,3vh,40px) 0 0; font-family:'Cormorant Garamond',serif; font-weight:500; font-size:{{ h1Size }}; line-height:.88; letter-spacing:-.01em; text-transform:uppercase;">
-          <span style="display:block; color:#f5f5f5; animation:rise 1.1s cubic-bezier(.2,.7,.2,1) .3s both;">Révélée.</span>
-          <span style="display:block; color:transparent; -webkit-text-stroke:1px #f5f5f5; animation:rise 1.1s cubic-bezier(.2,.7,.2,1) .45s both;">Sublimée.</span>
-          <span style="display:block; font-style:italic; text-transform:none; color:#d9d9d9; font-weight:400; animation:rise 1.1s cubic-bezier(.2,.7,.2,1) .6s both;">glamm.</span>
+          <span style="display:block; color:#f5f5f5; animation:rise 1.1s cubic-bezier(.2,.7,.2,1) .3s both;">Bienvenue</span>
         </h1>
-        <p style="margin:clamp(16px,3.5vh,44px) 0 0; max-width:30em; font-size:clamp(16px,1.3vw,18px); line-height:1.65; color:#9a9a9a; text-wrap:pretty; animation:rise 1s cubic-bezier(.2,.7,.2,1) .85s both;">Maquillage mariée, soirée et shooting <strong style="color:#f5f5f5; font-weight:500;">sur rendez-vous</strong>. Un teint qui tient, un regard qui marque, et vous, en plus éclatante.</p>
+        <p style="margin:clamp(16px,3.5vh,44px) 0 0; max-width:30em; font-size:clamp(16px,1.3vw,18px); line-height:1.65; color:#9a9a9a; text-wrap:pretty; animation:rise 1s cubic-bezier(.2,.7,.2,1) .85s both;">Maquillage mariée et invitée, brow lift et rehaussement de cils, <strong style="color:#f5f5f5; font-weight:500;">sur rendez-vous</strong>.</p>
         <div style="margin-top:clamp(16px,3.5vh,44px); display:flex; flex-wrap:wrap; gap:12px; animation:rise 1s cubic-bezier(.2,.7,.2,1) 1s both;">
           <a href="{{ resaHref }}" target="{{ resaTarget }}" rel="noopener" style="display:inline-flex; align-items:center; gap:10px; background:#d9d9d9; color:#0a0a0a; border-radius:999px; padding:17px 28px; font-weight:500; font-size:12px; letter-spacing:.2em; text-transform:uppercase; transition:background .3s;" style-hover="background:#ffffff; color:#0a0a0a;">Réserver mon rendez-vous</a>
           <a href="#tarifs" style="display:inline-flex; align-items:center; gap:10px; border:1px solid rgba(245,245,245,.3); color:#f5f5f5; border-radius:999px; padding:16px 26px; font-weight:500; font-size:12px; letter-spacing:.2em; text-transform:uppercase; transition:border-color .3s, color .3s;" style-hover="border-color:#d9d9d9; color:#d9d9d9;">Voir les tarifs →</a>
@@ -152,7 +150,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
           <span style="position:absolute; top:-15px; left:clamp(24px,3vw,44px); background:#ffffff; color:#0a0a0a; border-radius:999px; padding:8px 16px; font-weight:500; font-size:11px; letter-spacing:.22em; text-transform:uppercase;">La make-up artist</span>
           <div style="display:flex; flex-direction:column; gap:18px; font-size:clamp(16px,1.25vw,18px); line-height:1.7; color:#f5f5f5; text-wrap:pretty;">
             <p style="margin:0;">« Glamm by Marwa, c'est mon univers : un maquillage qui révèle sans masquer, pensé pour votre visage et pour votre moment.</p>
-            <p style="margin:0;">Mariée, soirée, shooting ou cours : je prends le temps de vous écouter, de comprendre votre tenue, votre lumière et ce qui vous ressemble, avant de poser le premier pinceau.</p>
+            <p style="margin:0;">Mariée, invitée, regard ou cours : je prends le temps de vous écouter, de comprendre votre tenue, votre lumière et ce qui vous ressemble, avant de poser le premier pinceau.</p>
             <p style="margin:0;">Mon exigence : un teint qui tient, un regard qui marque, et vous, en plus éclatante. »</p>
           </div>
         </div>
@@ -187,11 +185,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
               <span style="align-self:flex-start; border:1px solid rgba(217,217,217,.6); color:#d9d9d9; border-radius:999px; padding:6px 12px; font-weight:500; font-size:11px; letter-spacing:.22em; text-transform:uppercase; font-variant-numeric:tabular-nums;">{{ p.num }}</span>
               <h3 style="margin:0; font-family:'Cormorant Garamond',serif; font-weight:500; font-size:clamp(34px,3.4vw,54px); line-height:.95;">{{ p.name }}</h3>
               <p style="margin:0; max-width:32em; font-size:15.5px; line-height:1.6; color:#f5f5f5; text-wrap:pretty;">{{ p.desc }}</p>
-              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:4px;">
-                <sc-for list="{{ p.tags }}" as="t" hint-placeholder-count="2">
-                  <span style="border-radius:999px; padding:7px 13px; font-weight:500; font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; background:{{ t.bg }}; color:{{ t.fg }}; border:1px solid {{ t.bd }};">{{ t.label }}</span>
-                </sc-for>
-              </div>
+              <a href="#tarifs" onClick="{{ p.go }}" style="pointer-events:auto; align-self:flex-start; margin-top:4px; display:inline-flex; align-items:center; gap:10px; background:#d9d9d9; color:#0a0a0a; border-radius:999px; padding:14px 22px; font-weight:500; font-size:11.5px; letter-spacing:.2em; text-transform:uppercase; transition:background .3s;" style-hover="background:#ffffff; color:#0a0a0a;">Voir les tarifs et réserver →</a>
             </div>
           </article>
         </sc-for>
@@ -203,7 +197,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
   <section id="tarifs" data-screen-label="Tarifs" style="scroll-margin-top:70px; background:#151515; padding:clamp(80px,11vw,150px) 0; border-top:1px solid rgba(245,245,245,.12); border-bottom:1px solid rgba(245,245,245,.12);">
     <div style="max-width:1400px; margin:0 auto; padding:0 clamp(16px,4vw,48px);">
       <div data-reveal="">
-        <div style="font-weight:500; font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:#d9d9d9;">02 — Prestations &amp; tarifs</div>
+        <div style="font-weight:500; font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:#d9d9d9;">02 — Tarifs &amp; réservation</div>
         <h2 style="margin:22px 0 0; font-family:'Cormorant Garamond',serif; font-weight:500; font-size:clamp(52px,10vw,168px); line-height:.88; text-transform:uppercase;">Chaque visage. <span style="display:block; font-style:italic; text-transform:none; color:#d9d9d9; font-weight:400;">son glamm.</span></h2>
       </div>
 
@@ -280,49 +274,11 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
     </div>
   </section>
 
-  <!-- RÉSERVER -->
-  <section id="reserver" data-screen-label="Réserver" style="scroll-margin-top:70px; background:#d9d9d9; color:#0a0a0a; padding:clamp(80px,11vw,150px) 0;">
-    <div style="max-width:1400px; margin:0 auto; padding:0 clamp(16px,4vw,48px);">
-      <div data-reveal="" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:24px;">
-        <div>
-          <div style="font-weight:500; font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:#0a0a0a;">04 — Réserver</div>
-          <h2 style="margin:22px 0 0; font-family:'Cormorant Garamond',serif; font-weight:500; font-size:clamp(48px,8vw,128px); line-height:.88; text-transform:uppercase;">Un événement ? <span style="display:block; font-style:italic; text-transform:none; font-weight:400;">un message.</span></h2>
-        </div>
-        <div style="position:relative; width:clamp(130px,12vw,170px); aspect-ratio:1; border-radius:50%; background:#0a0a0a; box-shadow:0 18px 50px rgba(0,0,0,.25); display:flex; align-items:center; justify-content:center; flex:none; animation:badgeFloat 5s ease-in-out infinite;">
-          <div aria-hidden="true" style="position:absolute; inset:0; animation:spin 38s linear infinite;">
-            <sc-for list="{{ badgeChars }}" as="ch" hint-placeholder-count="0">
-              <span style="position:absolute; left:50%; top:7%; height:43%; width:1em; margin-left:-.5em; text-align:center; transform-origin:50% 100%; transform:{{ ch.rot }}; font-family:'Jost',sans-serif; font-weight:500; font-size:clamp(8px,.78vw,11px); line-height:1; color:#ffffff;">{{ ch.c }}</span>
-            </sc-for>
-          </div>
-          <img src="assets/logo-blanc.webp" alt="Glamm by Marwa" style="width:52%; height:auto; display:block; animation:logoPulse 2.6s ease-in-out infinite;">
-        </div>
-      </div>
-
-      <a data-reveal="" href="{{ resaHref }}" target="{{ resaTarget }}" rel="noopener" style="display:block; margin-top:clamp(40px,5vw,64px); padding-bottom:10px; font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:400; font-size:clamp(84px,15vw,172px); line-height:1; color:#0a0a0a; background-image:linear-gradient(#0a0a0a,#0a0a0a); background-repeat:no-repeat; background-position:0 100%; background-size:0% 2px; transition:background-size .9s cubic-bezier(.2,.7,.2,1);" style-hover="background-size:100% 2px; color:#0a0a0a;">Réserver →</a>
-      <div data-reveal="" style="margin-top:24px; display:flex; flex-wrap:wrap; gap:12px 36px; font-weight:500; font-size:13px; letter-spacing:.2em; text-transform:uppercase;">
-        <a href="{{ telHref }}" style="color:#0a0a0a; font-variant-numeric:tabular-nums;" style-hover="color:#0a0a0a; opacity:.7;">{{ vTelDark }}</a>
-        <a href="{{ instaHref }}" target="_blank" rel="noopener" style="color:#0a0a0a;" style-hover="color:#0a0a0a; opacity:.7;">Instagram ↗</a>
-        <a href="{{ tiktokHref }}" target="_blank" rel="noopener" style="color:#0a0a0a;" style-hover="color:#0a0a0a; opacity:.7;">TikTok ↗</a>
-        <a href="{{ snapHref }}" target="_blank" rel="noopener" style="color:#0a0a0a;" style-hover="color:#0a0a0a; opacity:.7;">Snapchat ↗</a>
-      </div>
-
-      <div data-reveal="" style="margin-top:clamp(56px,7vw,96px); display:grid; grid-template-columns:{{ stepCols }}; gap:14px;">
-        <sc-for list="{{ steps }}" as="s" hint-placeholder-count="3">
-          <div style="background:#0a0a0a; color:#f5f5f5; border-radius:10px; padding:clamp(26px,2.6vw,36px); display:flex; flex-direction:column; gap:14px; min-height:230px;">
-            <span style="font-family:'Cormorant Garamond',serif; font-size:64px; line-height:.9; color:#d9d9d9; font-variant-numeric:tabular-nums;">{{ s.n }}</span>
-            <h3 style="margin:20px 0 0; font-family:'Cormorant Garamond',serif; font-weight:500; font-size:32px; line-height:1;">{{ s.t }}</h3>
-            <p style="margin:0; font-size:15.5px; line-height:1.6; color:#9a9a9a; text-wrap:pretty;">{{ s.d }}</p>
-          </div>
-        </sc-for>
-      </div>
-    </div>
-  </section>
-
   <!-- ACCÈS -->
   <section id="acces" data-screen-label="Accès" style="scroll-margin-top:70px; padding:clamp(80px,11vw,150px) 0;">
     <div style="max-width:1400px; margin:0 auto; padding:0 clamp(16px,4vw,48px);">
       <div data-reveal="">
-        <div style="font-weight:500; font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:#d9d9d9;">05 — Me trouver</div>
+        <div style="font-weight:500; font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:#d9d9d9;">04 — Me trouver</div>
         <h2 style="margin:22px 0 0; font-family:'Cormorant Garamond',serif; font-weight:500; font-size:clamp(56px,11vw,176px); line-height:.88; text-transform:uppercase;">Où <span style="font-style:italic; text-transform:none; color:#d9d9d9; font-weight:400;">me trouver ?</span></h2>
       </div>
       <div data-reveal="" style="margin-top:clamp(48px,6vw,80px); display:grid; grid-template-columns:{{ accesCols }}; grid-template-areas:{{ accesAreas }}; gap:14px;">
@@ -436,7 +392,7 @@ class Component extends DCLogic {
     if (!el) { el = document.createElement('script'); el.type = 'application/ld+json'; el.id = 'ld-beauty'; document.head.appendChild(el); }
     const ld = {
       '@context': 'https://schema.org', '@type': 'BeautySalon', name: 'Glamm by Marwa',
-      description: 'Make-up artist : maquillage mariée, soirée et événements, shooting, cours d\'auto-maquillage.',
+      description: 'Make-up artist : maquillage mariée et invitée, brow lift, rehaussement de cils, cours d\'auto-maquillage.',
       logo: new URL('assets/logo-noir.png', location.href).href,
       address: { '@type': 'PostalAddress', streetAddress: c.adresse || undefined, postalCode: c.cp || undefined, addressLocality: c.ville || undefined, addressCountry: 'FR' },
       telephone: c.intl ? '+' + c.intl : undefined,
@@ -453,7 +409,7 @@ class Component extends DCLogic {
     const ph = (v, label, dark) => v || React.createElement('span', { style: { borderBottom: '1px dotted ' + (dark ? '#0a0a0a' : '#d9d9d9'), color: 'inherit' } }, label);
 
     const instaHref = c.insta ? 'https://www.instagram.com/' + c.insta : '#acces';
-    const resaHref = c.resa || (c.insta ? 'https://ig.me/m/' + c.insta : '#reserver');
+    const resaHref = c.resa || (c.insta ? 'https://ig.me/m/' + c.insta : '#tarifs');
     const q = [c.adresse, [c.cp, c.ville].filter(Boolean).join(' ')].filter(Boolean).join(', ');
     const villeUp = (c.ville || '{Ville}').toUpperCase();
 
@@ -461,24 +417,25 @@ class Component extends DCLogic {
     if (!this.vio && 'IntersectionObserver' in window) this.vio = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const v = e.target; this.vio.unobserve(v); v.src = v.dataset.src; v.play && v.play().catch(() => {}); }), { rootMargin: '400px 0px' });
     const setV = (src) => (el) => { if (!el || el.dataset.src === src) return; el.dataset.src = src; if (this.vio) this.vio.observe(el); else { el.src = src; el.play && el.play().catch(() => {}); } };
     const presta = [
-      { area: 'a', num: 'N°01', name: 'La mariée', video: 'assets/mariee.mp4', ph: 'Photo à venir — make-up mariée', desc: 'Essai en amont, maquillage du jour J, teint lumineux qui tient de la cérémonie à la soirée.', tags: [['Best-seller', true], ['Essai']] },
-      { area: 'b', num: 'N°02', name: 'Glam soirée', video: 'assets/glam-soiree.mp4', ph: 'Photo à venir — glam soirée', desc: 'Teint travaillé, regard intense, faux-cils, pour un mariage, un gala ou une soirée.', tags: [['Événements']] },
-      { area: 'c', num: 'N°03', name: 'Shooting & contenu', video: 'assets/shooting.mp4', ph: 'Photo à venir — shooting', desc: 'Maquillage pensé pour l\'objectif, photo comme vidéo.', tags: [['Photo · vidéo']] },
-      { area: 'd', num: 'N°04', name: 'Cours d\'auto-maquillage', video: 'assets/cours.mp4', ph: 'Photo à venir — cours', desc: 'Apprendre les bons gestes et les bons produits pour son visage, en solo ou entre amies.', tags: [['Solo'], ['Duo']] },
+      { area: 'a', tab: 0, num: 'N°01', name: 'La mariée', video: 'assets/mariee.mp4', ph: 'Photo à venir — make-up mariée', desc: 'Essai en amont, maquillage du jour J, teint lumineux qui tient de la cérémonie à la soirée.' },
+      { area: 'b', tab: 1, num: 'N°02', name: 'Invitée', video: 'assets/glam-soiree.mp4', ph: 'Photo à venir — invitée', desc: 'Teint travaillé, regard intense, faux-cils, pour un mariage, un gala ou une soirée.' },
+      // shortcut: vidéo shooting gardée en attendant le gros plan brow lift de Marwa
+      { area: 'c', tab: 2, num: 'N°03', name: 'Brow lift et lash lift', video: 'assets/shooting.mp4', ph: 'Photo à venir — brow lift', desc: 'Restructuration des sourcils et rehaussement de cils.' },
+      { area: 'd', tab: 3, num: 'N°04', name: 'Cours d\'auto-maquillage', video: 'assets/cours.mp4', ph: 'Photo à venir — cours', desc: 'Apprendre les bons gestes et les bons produits pour son visage, en solo ou entre amies.' },
     ].map((p) => ({
       ...p,
       vref: p.video ? setV(p.video) : undefined,
       video: p.video || '', noVideo: !p.video,
       minH: isDesk ? '0px' : (p.area === 'a' ? '520px' : '440px'),
-      tags: p.tags.map(([label, gold]) => ({ label, bg: gold ? '#d9d9d9' : 'rgba(10,10,10,.5)', fg: gold ? '#0a0a0a' : '#f5f5f5', bd: gold ? '#d9d9d9' : 'rgba(245,245,245,.3)' })),
+      go: () => this.setState({ tab: p.tab }),
     }));
 
     // Tarifs alignés sur Planity le 24/11/2026 ; durées des maquillages non affichées (30 min par défaut sur Planity, à confirmer)
     const TABS = [
       { n: 'Mariée', items: [{ t: 'Essai maquillage mariée', p: '100 €' }, { t: 'Maquillage mariée', p: '125 €' }, { t: 'Pack mariée · Accompagnement prestige', p: '300 €' }] },
-      { n: 'Soirée & événements', items: [{ t: 'Maquillage invitée', p: '60 €' }] },
+      { n: 'Maquillage invitée', items: [{ t: 'Maquillage invitée', p: '60 €' }] },
+      { n: 'Beauté du regard', items: [{ t: 'Brow lift', p: '40 €', dur: '1 h 30' }, { t: 'Lash lifting', d: 'Rehaussement de cils. Réservation par téléphone uniquement : 06 12 98 44 56', p: '40 €', dur: '30 min' }] },
       { n: 'Cours', items: [{ t: 'Cours d\'auto-maquillage en individuel', p: '150 €', dur: '4 h' }, { t: 'Cours d\'auto-maquillage entre copines', d: 'Pour 2 personnes', p: '250 €', dur: '4 h' }] },
-      { n: 'Regard', items: [{ t: 'Browlift', p: '40 €', dur: '1 h 30' }, { t: 'Lash lifting', d: 'Rehaussement de cils. Réservation par téléphone uniquement : 06 12 98 44 56', p: '40 €', dur: '30 min' }] },
     ];
     const tabs = TABS.map((t, i) => {
       const a = i === tab;
@@ -515,7 +472,7 @@ class Component extends DCLogic {
       snapHref: c.snap ? 'https://www.snapchat.com/add/' + c.snap : '#book',
       socialWord: React.createElement('span', { key: this.state.wi, style: { display: 'inline-block', color: '#ffffff', borderBottom: '1px solid rgba(255,255,255,.5)', animation: 'wordIn .7s cubic-bezier(.2,.7,.2,1) both', transformOrigin: '50% 100%' } }, ['Instagram', 'TikTok', 'Snapchat'][this.state.wi]),
       vVille: ph(c.ville, 'Ville'), vAdresse: ph(c.adresse, 'Adresse à compléter'), vCpVille: ph([c.cp, c.ville].filter(Boolean).join(' '), 'Ville'),
-      vTel: ph(c.tel, '06 00 00 00 00'), vTelDark: ph(c.tel, 'Téléphone', true),
+      vTel: ph(c.tel, '06 00 00 00 00'),
       vInsta: ph(c.insta ? '@' + c.insta : '', '@instagram'),
       vDepuis: ph(c.depuis, 'Année'),
       resaHref, resaTarget: resaHref.startsWith('#') ? '_self' : '_blank',
@@ -524,13 +481,12 @@ class Component extends DCLogic {
       mapSrc: 'https://maps.google.com/maps?q=' + encodeURIComponent(q || 'France') + '&z=' + (q ? 13 : 5) + '&output=embed',
       badgeText: 'GLAMM BY MARWA ✦ MAKE-UP ARTIST ✦ ' + villeUp + ' ✦ ',
       badgeChars: Array.from('GLAMM BY MARWA ✦ MAKE-UP ARTIST ✦ ' + villeUp + ' ✦ ').map((c, i, arr) => ({ c, rot: 'rotate(' + (i * 360 / arr.length).toFixed(2) + 'deg)' })),
-      band1: 'MARIÉE ✦ SOIRÉE ✦ SHOOTING ✦ HENNÉ ✦ COURS D\'AUTO-MAQUILLAGE ✦ '.repeat(3),
+      band1: 'MARIÉE ✦ INVITÉE ✦ BROW LIFT ✦ LASH LIFT ✦ COURS D\'AUTO-MAQUILLAGE ✦ '.repeat(3),
       band2: ('SUR RENDEZ-VOUS ✦ ' + villeUp + ' ✦ GLAMM BY MARWA ✦ ').repeat(4),
       marwaCols: isDesk ? 'minmax(0,.8fr) minmax(0,1.2fr)' : 'minmax(0,1fr)',
       heroCols: isDesk ? 'minmax(0,1.1fr) minmax(0,.9fr)' : 'minmax(0,1fr)',
       heroMediaOrder: isDesk ? '0' : '-1', // mobile/tablette : vidéo avant le texte
       badgeLeft: isDesk ? '-10%' : 'max(-10%, -12px)', // reste dans la marge sur petit écran
-      stepCols: isTab ? 'repeat(3,minmax(0,1fr))' : 'minmax(0,1fr)',
       h1Size: isDesk ? 'min(7vw, 11.5vh, 128px)' : 'min(14.5vw, 96px)',
       presta,
       presCols: isDesk ? 'repeat(3,minmax(0,1fr))' : (isTab ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1fr)'),
@@ -541,18 +497,13 @@ class Component extends DCLogic {
       tarifGap: isDesk ? '72px' : '28px',
       ctaCol: isDesk ? '2' : '1',
       // Un texte par onglet de TABS, dans le même ordre
-      ctaTitle: ['Le grand jour approche ?', 'Une soirée en vue ?', 'Envie d\'apprendre ?', 'Une touche en plus ?'][tab],
+      ctaTitle: ['Le grand jour approche ?', 'Une soirée en vue ?', 'Une touche en plus ?', 'Envie d\'apprendre ?'][tab],
       ctaLabel: 'Réserver · ' + TABS[tab].n,
-      ctaText: ['Bloquez la date de votre jour J.', 'Réservez votre glam pour le jour J.', 'Les bons gestes et les bons produits pour votre visage.', 'Browlift et rehaussement de cils, pour un regard net.'][tab],
+      ctaText: ['Bloquez la date de votre jour J.', 'Réservez votre glam pour le jour J.', 'Brow lift et rehaussement de cils, pour un regard net.', 'Les bons gestes et les bons produits pour votre visage.'][tab],
       tabsPos: isDesk ? 'sticky' : 'static', tabsDir: isDesk ? 'column' : 'row', tabsGap: isDesk ? '10px' : '8px',
       tabsMargin: '0', tabsPad: '0', tabsWrap: isDesk ? 'nowrap' : 'wrap', // mobile : onglets à la ligne, plus de défilement caché
       listCols: w >= 1180 ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1fr)',
       book, bookCols: isTab ? 'repeat(4,minmax(0,1fr))' : 'repeat(2,minmax(0,1fr))',
-      steps: [
-        { n: '1', t: 'Vous m\'écrivez', d: 'Date, lieu, type d\'événement : je vous réponds avec les disponibilités.' },
-        { n: '2', t: 'On crée votre look', d: 'Tenue, coiffure, inspirations : on construit un maquillage qui vous ressemble.' },
-        { n: '3', t: 'Le jour J, vous brillez', d: 'Je m\'occupe de tout, vous profitez de chaque instant, de la cérémonie à la dernière photo.' },
-      ],
       accesCols: isDesk ? 'minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr)' : (isTab ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1fr)'),
       accesAreas: isDesk ? '"a b m" "c c m"' : (isTab ? '"a b" "c c" "m m"' : '"a" "b" "c" "m"'),
       footPad: isMob ? '120px' : '36px',
