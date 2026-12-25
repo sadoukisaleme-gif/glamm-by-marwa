@@ -238,7 +238,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
             <h3 style="margin:0; font-family:'Cormorant Garamond',serif; font-weight:500; font-size:clamp(30px,3vw,44px); line-height:.95; text-transform:uppercase; color:#f5f5f5;">{{ ctaTitle }}</h3>
             <span style="font-size:15.5px; line-height:1.5; color:#9a9a9a;">{{ ctaText }}</span>
           </div>
-          <a href="{{ resaHref }}" target="{{ resaTarget }}" rel="noopener" style="display:inline-flex; align-items:center; gap:14px; background:#ffffff; color:#0a0a0a; border-radius:999px; padding:20px 34px; font-family:'Jost',sans-serif; font-weight:500; font-size:17px; letter-spacing:.01em; white-space:nowrap; transition:transform .3s, box-shadow .3s;" style-hover="color:#0a0a0a; transform:translateY(-2px); box-shadow:0 0 40px rgba(255,255,255,.25);"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="12" height="11" rx="1.5"></rect><line x1="2" y1="6.5" x2="14" y2="6.5"></line><line x1="5.5" y1="1.5" x2="5.5" y2="4.5"></line><line x1="10.5" y1="1.5" x2="10.5" y2="4.5"></line></svg>{{ ctaLabel }}</a>
+          <a href="{{ ctaHref }}" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:14px; background:#ffffff; color:#0a0a0a; border-radius:999px; padding:20px 34px; font-family:'Jost',sans-serif; font-weight:500; font-size:17px; letter-spacing:.01em; white-space:nowrap; transition:transform .3s, box-shadow .3s;" style-hover="color:#0a0a0a; transform:translateY(-2px); box-shadow:0 0 40px rgba(255,255,255,.25);"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="12" height="11" rx="1.5"></rect><line x1="2" y1="6.5" x2="14" y2="6.5"></line><line x1="5.5" y1="1.5" x2="5.5" y2="4.5"></line><line x1="10.5" y1="1.5" x2="10.5" y2="4.5"></line></svg>{{ ctaLabel }}</a>
         </div>
         </div>
         
@@ -332,7 +332,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
   </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;ville&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Nîmes&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;adresse&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;206 rue Henri Moissant&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;cp&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;30000&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;tel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;06 12 98 44 56&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;instagram&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;glammbymarwa&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;tiktok&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;glammbymarwa&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;snapchat&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;glammbymarwa&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;resa&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://www.planity.com/glamm-by-marwa-30900-nimes&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;depuis&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;2025&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;ville&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Nîmes&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;adresse&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;206 rue Henri Moissant&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;cp&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;30000&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;tel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;06 12 98 44 56&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;instagram&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;glammbymarwa&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;tiktok&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;glammbymarwa&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;snapchat&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;glammbymarwa&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;depuis&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;2025&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;}}">
 class Component extends DCLogic {
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1280, tab: 0, bar: false, hb: -1, wi: 0 };
 
@@ -382,7 +382,7 @@ class Component extends DCLogic {
     const tel = s(p.tel ?? '06 12 98 44 56');
     const digits = tel.replace(/\D/g, '');
     const intl = digits.startsWith('0') ? '33' + digits.slice(1) : digits;
-    return { tiktok: s(p.tiktok ?? 'glammbymarwa').replace(/^@/, ''), snap: s(p.snapchat ?? 'glammbymarwa').replace(/^@/, ''), ville: s(p.ville ?? 'Nîmes'), adresse: s(p.adresse), cp: s(p.cp ?? '30000'), tel, intl, insta, resa: s(p.resa ?? 'https://www.planity.com/glamm-by-marwa-30900-nimes'), depuis: s(p.depuis) };
+    return { tiktok: s(p.tiktok ?? 'glammbymarwa').replace(/^@/, ''), snap: s(p.snapchat ?? 'glammbymarwa').replace(/^@/, ''), ville: s(p.ville ?? 'Nîmes'), adresse: s(p.adresse), cp: s(p.cp ?? '30000'), tel, intl, insta, depuis: s(p.depuis) };
   }
 
   meta() {
@@ -397,7 +397,7 @@ class Component extends DCLogic {
       address: { '@type': 'PostalAddress', streetAddress: c.adresse || undefined, postalCode: c.cp || undefined, addressLocality: c.ville || undefined, addressCountry: 'FR' },
       telephone: c.intl ? '+' + c.intl : undefined,
       areaServed: c.ville ? { '@type': 'City', name: c.ville } : undefined,
-      sameAs: [c.insta ? 'https://www.instagram.com/' + c.insta : null, c.tiktok ? 'https://www.tiktok.com/@' + c.tiktok : null, c.snap ? 'https://www.snapchat.com/add/' + c.snap : null, c.resa || null].filter(Boolean),
+      sameAs: [c.insta ? 'https://www.instagram.com/' + c.insta : null, c.tiktok ? 'https://www.tiktok.com/@' + c.tiktok : null, c.snap ? 'https://www.snapchat.com/add/' + c.snap : null].filter(Boolean),
     };
     el.textContent = JSON.stringify(ld);
   }
@@ -409,7 +409,9 @@ class Component extends DCLogic {
     const ph = (v, label, dark) => v || React.createElement('span', { style: { borderBottom: '1px dotted ' + (dark ? '#0a0a0a' : '#d9d9d9'), color: 'inherit' } }, label);
 
     const instaHref = c.insta ? 'https://www.instagram.com/' + c.insta : '#acces';
-    const resaHref = c.resa || (c.insta ? 'https://ig.me/m/' + c.insta : '#tarifs');
+    // Plus de Planity (25/12/2026) : réservation par WhatsApp en attendant le système de réservation du site
+    const waResa = (quoi) => (c.intl ? 'https://wa.me/' + c.intl + '?text=' + encodeURIComponent('Bonjour Marwa, je souhaite réserver' + (quoi ? ' : ' + quoi : '') + '.') : '#acces');
+    const resaHref = waResa();
     const q = [c.adresse, [c.cp, c.ville].filter(Boolean).join(' ')].filter(Boolean).join(', ');
     const villeUp = (c.ville || '{Ville}').toUpperCase();
 
@@ -498,7 +500,7 @@ class Component extends DCLogic {
       ctaCol: isDesk ? '2' : '1',
       // Un texte par onglet de TABS, dans le même ordre
       ctaTitle: ['Le grand jour approche ?', 'Une soirée en vue ?', 'Une touche en plus ?', 'Envie d\'apprendre ?'][tab],
-      ctaLabel: 'Réserver · ' + TABS[tab].n,
+      ctaLabel: 'Réserver · ' + TABS[tab].n, ctaHref: waResa(TABS[tab].n),
       ctaText: ['Bloquez la date de votre jour J.', 'Réservez votre glam pour le jour J.', 'Brow lift et rehaussement de cils, pour un regard net.', 'Les bons gestes et les bons produits pour votre visage.'][tab],
       tabsPos: isDesk ? 'sticky' : 'static', tabsDir: isDesk ? 'column' : 'row', tabsGap: isDesk ? '10px' : '8px',
       tabsMargin: '0', tabsPad: '0', tabsWrap: isDesk ? 'nowrap' : 'wrap', // mobile : onglets à la ligne, plus de défilement caché
