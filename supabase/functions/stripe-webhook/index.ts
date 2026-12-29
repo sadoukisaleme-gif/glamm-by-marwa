@@ -2,14 +2,16 @@ import Stripe from 'npm:stripe@^22';
 import { admin } from '../_shared/db.ts';
 import { notifier } from '../_shared/email.ts';
 
-const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY') ?? '');
+// créé au premier paiement : sans clé, le constructeur lève une erreur et ferait planter toute la fonction
+let client: Stripe | undefined;
+const stripe = () => (client ??= new Stripe(Deno.env.get('STRIPE_SECRET_KEY') ?? ''));
 const cryptoProvider = Stripe.createSubtleCryptoProvider(); // Deno : vérification asynchrone obligatoire
 
 Deno.serve(async (req) => {
   const body = await req.text(); // corps brut, requis pour la signature
   let ev: Stripe.Event;
   try {
-    ev = await stripe.webhooks.constructEventAsync(body, req.headers.get('stripe-signature') ?? '', Deno.env.get('STRIPE_WEBHOOK_SECRET') ?? '', undefined, cryptoProvider);
+    ev = await stripe().webhooks.constructEventAsync(body, req.headers.get('stripe-signature') ?? '', Deno.env.get('STRIPE_WEBHOOK_SECRET') ?? '', undefined, cryptoProvider);
   } catch (e) {
     console.error('Signature Stripe invalide', e);
     return new Response('signature invalide', { status: 400 });

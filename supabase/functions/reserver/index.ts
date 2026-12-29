@@ -4,7 +4,9 @@ import { json, preflight } from '../_shared/cors.ts';
 import { admin, contexte, UUID } from '../_shared/db.ts';
 import { dateLongue, jourParis, parisVersUtc } from '../_shared/temps.ts';
 
-const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY') ?? '');
+// créé au premier paiement : sans clé, le constructeur lève une erreur et ferait planter toute la fonction
+let client: Stripe | undefined;
+const stripe = () => (client ??= new Stripe(Deno.env.get('STRIPE_SECRET_KEY') ?? ''));
 const SITE = Deno.env.get('SITE_URL') ?? 'https://glammbymarwa.fr';
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const TEL = /^(?:\+33\s?|0)[1-9](?:[\s.-]?\d{2}){4}$/;
@@ -26,7 +28,7 @@ Deno.serve(async (req) => {
     try {
       const { data } = await admin().from('reservations').update({ statut: 'expiree' })
         .eq('id', b.liberer).eq('statut', 'en_attente').select('stripe_session_id').maybeSingle();
-      if (data?.stripe_session_id) await stripe.checkout.sessions.expire(data.stripe_session_id).catch((e) => console.error('Stripe expire', e));
+      if (data?.stripe_session_id) await stripe().checkout.sessions.expire(data.stripe_session_id).catch((e) => console.error('Stripe expire', e));
       return json(req, { ok: true });
     } catch (e) {
       console.error(e);
@@ -67,7 +69,7 @@ Deno.serve(async (req) => {
       throw error;
     }
     try {
-      const session = await stripe.checkout.sessions.create({
+      const session = await stripe().checkout.sessions.create({
         mode: 'payment', locale: 'fr', customer_email: email, expires_at: Math.floor(expire.getTime() / 1000),
         line_items: [{ quantity: 1, price_data: { currency: 'eur', unit_amount: montant, product_data: { name: (mode === 'arrhes' ? 'Arrhes · ' : '') + p.nom, description: dateLongue(debut) } } }],
         metadata: { reservation_id: resaId }, payment_intent_data: { metadata: { reservation_id: resaId } },
