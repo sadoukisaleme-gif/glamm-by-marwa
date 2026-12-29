@@ -35,3 +35,9 @@ export function joursDuMois(mois: string): string[] {
   const n = new Date(Date.UTC(y, m, 0)).getUTCDate();
   return Array.from({ length: n }, (_, i) => `${mois}-${String(i + 1).padStart(2, '0')}`);
 }
+
+const longue = new Intl.DateTimeFormat('fr-FR', {
+  timeZone: TZ, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit',
+});
+/** « samedi 16 janvier 2027 à 10:00 » */
+export const dateLongue = (d: Date) => longue.format(d);

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réserver un rendez-vous · Glamm by Marwa, Nîmes</title>
+<meta name="description" content="Réservez votre maquillage mariée, invitée, brow lift ou cours d'auto-maquillage chez Glamm by Marwa à Nîmes, avec paiement sécurisé en ligne.">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/css/glamm.css">
+<script src="/config.js"></script>
+<script type="module" src="/reserver/reserver.js"></script>
+</head>
+<body>
+<header class="top">
+  <a href="/" aria-label="Glamm by Marwa, accueil"><img src="/assets/logo-blanc.webp" alt="Glamm by Marwa" width="120" height="34"></a>
+  <a class="lien" href="/">← Retour au site</a>
+</header>
+<main class="page">
+  <div class="eyebrow">Tarifs &amp; réservation</div>
+  <h1 class="titre">Votre rendez-vous <em>en trois étapes.</em></h1>
+  <ol class="etapes" id="etapes">
+    <li>01 Prestation</li><li>02 Date &amp; heure</li><li>03 Coordonnées &amp; paiement</li>
+  </ol>
+  <div id="alerte" role="alert" hidden></div>
+
+  <div class="grille">
+    <aside class="carte recap" id="recap" aria-live="polite"></aside>
+
+    <section>
+      <div class="carte" id="bloc-presta">
+        <h2>Choisissez votre prestation</h2>
+        <div class="choix" id="prestations"><p class="vide">Chargement…</p></div>
+      </div>
+
+      <div class="carte" id="bloc-date" hidden>
+        <div class="cal-tete">
+          <h2 id="mois"></h2>
+          <div class="nav">
+            <button class="rond" id="prec" type="button" aria-label="Mois précédent">‹</button>
+            <button class="rond" id="suiv" type="button" aria-label="Mois suivant">›</button>
+          </div>
+        </div>
+        <div class="cal" id="cal"></div>
+        <div class="eyebrow" id="titre-creneaux" style="margin:26px 0 14px;"></div>
+        <div class="creneaux" id="creneaux"></div>
+      </div>
+
+      <form class="carte" id="bloc-form" hidden novalidate>
+        <h2>Vos coordonnées</h2>
+        <div class="champs">
+          <div class="champ"><label for="prenom">Prénom *</label><input id="prenom" name="prenom" autocomplete="given-name" required maxlength="80"></div>
+          <div class="champ"><label for="nom">Nom *</label><input id="nom" name="nom" autocomplete="family-name" required maxlength="80"></div>
+          <div class="champ"><label for="email">E-mail *</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="200"></div>
+          <div class="champ"><label for="tel">Téléphone *</label><input id="tel" name="tel" type="tel" autocomplete="tel" required maxlength="20" placeholder="06 00 00 00 00"></div>
+          <div class="champ large"><label for="message">Un message pour Marwa (facultatif)</label><textarea id="message" name="message" maxlength="1000" placeholder="Tenue, inspirations, allergies…"></textarea></div>
+        </div>
+
+        <h2 style="margin-top:34px;">Paiement</h2>
+        <div class="paiement" id="paiement"></div>
+        <label class="case"><input type="checkbox" id="cgv" required><span>J'accepte les <a href="/conditions/" target="_blank">conditions de réservation</a> : les arrhes confirment mon rendez-vous et ne sont pas remboursées si j'annule.</span></label>
+        <button class="cta" id="payer" type="submit">Réserver</button>
+        <p class="securise">Paiement sécurisé par Stripe · Carte bancaire, Apple Pay, Google Pay</p>
+      </form>
+    </section>
+  </div>
+</main>
+<footer class="pied">
+  <span>© 2026 Glamm by Marwa · Make-up artist, Nîmes</span>
+  <span><a href="/mentions-legales/">Mentions légales</a> · <a href="/conditions/">Conditions</a> · <a href="/confidentialite/">Confidentialité</a></span>
+</footer>
+</body>
+</html>
