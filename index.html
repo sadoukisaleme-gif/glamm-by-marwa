@@ -96,18 +96,18 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
           <a href="{{ resaHref }}" target="{{ resaTarget }}" rel="noopener" style="display:inline-flex; align-items:center; gap:10px; background:#d9d9d9; color:#0a0a0a; border-radius:999px; padding:17px 28px; font-weight:500; font-size:12px; letter-spacing:.2em; text-transform:uppercase; transition:background .3s;" style-hover="background:#ffffff; color:#0a0a0a;">Réserver mon rendez-vous</a>
           <a href="#tarifs" style="display:inline-flex; align-items:center; gap:10px; border:1px solid rgba(245,245,245,.3); color:#f5f5f5; border-radius:999px; padding:16px 26px; font-weight:500; font-size:12px; letter-spacing:.2em; text-transform:uppercase; transition:border-color .3s, color .3s;" style-hover="border-color:#d9d9d9; color:#d9d9d9;">Voir les tarifs →</a>
         </div>
-        <div style="margin-top:clamp(20px,4.5vh,60px); padding-top:clamp(14px,2.5vh,28px); border-top:1px solid rgba(245,245,245,.12); display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; animation:rise 1s cubic-bezier(.2,.7,.2,1) 1.15s both;">
-          <div style="display:flex; flex-direction:column; gap:6px;">
-            <span style="font-family:'Cormorant Garamond',serif; font-size:clamp(26px,2.6vw,36px); line-height:1; color:#f5f5f5; font-variant-numeric:lining-nums;">Mariées</span>
-            <span style="font-weight:500; font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:#9a9a9a;">&amp; événements</span>
+        <div style="margin-top:clamp(24px,4.5vh,60px); display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(8px,1vw,14px); animation:rise 1s cubic-bezier(.2,.7,.2,1) 1.15s both;">
+          <div style="display:flex; flex-direction:column; gap:8px; background:#ffffff; border-radius:10px; padding:clamp(14px,1.6vw,22px) clamp(12px,1.4vw,20px); box-shadow:0 10px 30px rgba(0,0,0,.35);">
+            <span style="font-family:'Cormorant Garamond',serif; font-size:clamp(24px,2.9vw,42px); line-height:1; color:#0a0a0a; font-variant-numeric:lining-nums;">Mariées</span>
+            <span style="font-weight:500; font-size:clamp(10.5px,.85vw,12px); letter-spacing:.2em; text-transform:uppercase; color:#4a4a4a;">&amp; événements</span>
           </div>
-          <div style="display:flex; flex-direction:column; gap:6px; min-width:0;">
-            <span style="font-family:'Cormorant Garamond',serif; font-size:clamp(26px,2.6vw,36px); line-height:1; color:#f5f5f5; font-variant-numeric:lining-nums; overflow-wrap:anywhere;">{{ vVille }}</span>
-            <span style="font-weight:500; font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:#9a9a9a;">&amp; alentours</span>
+          <div style="display:flex; flex-direction:column; gap:8px; min-width:0; background:#ffffff; border-radius:10px; padding:clamp(14px,1.6vw,22px) clamp(12px,1.4vw,20px); box-shadow:0 10px 30px rgba(0,0,0,.35);">
+            <span style="font-family:'Cormorant Garamond',serif; font-size:clamp(24px,2.9vw,42px); line-height:1; color:#0a0a0a; font-variant-numeric:lining-nums; overflow-wrap:anywhere;">{{ vVille }}</span>
+            <span style="font-weight:500; font-size:clamp(10.5px,.85vw,12px); letter-spacing:.2em; text-transform:uppercase; color:#4a4a4a;">&amp; alentours</span>
           </div>
-          <div style="display:flex; flex-direction:column; gap:6px;">
-            <span style="font-family:'Cormorant Garamond',serif; font-size:clamp(26px,2.6vw,36px); line-height:1; color:#f5f5f5; font-variant-numeric:lining-nums;">{{ vDepuis }}</span>
-            <span style="font-weight:500; font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:#9a9a9a;">Depuis</span>
+          <div style="display:flex; flex-direction:column; gap:8px; background:#ffffff; border-radius:10px; padding:clamp(14px,1.6vw,22px) clamp(12px,1.4vw,20px); box-shadow:0 10px 30px rgba(0,0,0,.35);">
+            <span style="font-family:'Cormorant Garamond',serif; font-size:clamp(24px,2.9vw,42px); line-height:1; color:#0a0a0a; font-variant-numeric:lining-nums;">{{ vDepuis }}</span>
+            <span style="font-weight:500; font-size:clamp(10.5px,.85vw,12px); letter-spacing:.2em; text-transform:uppercase; color:#4a4a4a;">Depuis</span>
           </div>
         </div>
       </div>
