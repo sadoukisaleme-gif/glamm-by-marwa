@@ -13,7 +13,9 @@
 <template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0a0a0a"/><text x="50" y="64" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="42" fill="#ffffff">G</text></svg></template>
 <meta name="ext-resource-dependency" content="assets/mariee.mp4">
 <meta name="ext-resource-dependency" content="assets/glam-soiree.mp4">
-<meta name="ext-resource-dependency" content="assets/shooting.mp4">
+<meta name="ext-resource-dependency" content="assets/brow-lift.mp4">
+<meta name="ext-resource-dependency" content="assets/pf-mariee-video.mp4">
+<meta name="ext-resource-dependency" content="assets/pf-regard-1.mp4">
 <meta name="ext-resource-dependency" content="assets/cours.mp4">
 <meta name="ext-resource-dependency" content="assets/book-1.mp4">
 <meta name="ext-resource-dependency" content="assets/book-2.mp4">
@@ -251,7 +253,25 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
     <div style="max-width:1400px; margin:0 auto; padding:0 clamp(16px,4vw,48px);">
       <div data-reveal="">
         <div style="font-weight:500; font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:#d9d9d9;">03 — Le book</div>
-        <h2 style="margin:22px 0 0; font-family:'Cormorant Garamond',serif; font-weight:500; font-size:clamp(56px,11vw,176px); line-height:.88; text-transform:uppercase;">Avant. <span style="font-style:italic; text-transform:none; color:#d9d9d9; font-weight:400;">après.</span></h2>
+        <h2 style="margin:22px 0 0; font-family:'Cormorant Garamond',serif; font-weight:500; font-size:clamp(56px,11vw,176px); line-height:.88; text-transform:uppercase;">Le <span style="font-style:italic; text-transform:none; color:#d9d9d9; font-weight:400;">portfolio.</span></h2>
+      </div>
+      <div data-reveal="" role="tablist" aria-label="Portfolio" style="margin-top:clamp(36px,4.5vw,56px); display:flex; flex-wrap:wrap; gap:8px;">
+        <sc-for list="{{ pfTabs }}" as="pt" hint-placeholder-count="2">
+          <button role="tab" aria-selected="{{ pt.active }}" onClick="{{ pt.onClick }}" style="cursor:pointer; font-family:'Jost',sans-serif; font-weight:500; font-size:15px; white-space:nowrap; background:{{ pt.bg }}; color:{{ pt.fg }}; border:{{ pt.border }}; border-radius:999px; padding:14px 22px; transition:color .25s, background .25s;">{{ pt.name }}<sup style="margin-left:6px; font-size:9.5px; letter-spacing:.1em; font-variant-numeric:tabular-nums; opacity:.8;">{{ pt.count }}</sup></button>
+        </sc-for>
+      </div>
+      <div data-reveal="" role="tabpanel" style="margin-top:18px; display:grid; grid-template-columns:{{ bookCols }}; gap:14px;">
+        <sc-for list="{{ pfItems }}" as="pi" hint-placeholder-count="7">
+          <figure style="margin:0; position:relative; overflow:hidden; aspect-ratio:{{ pi.ratio }}; grid-row:{{ pi.row }}; border-radius:10px; border:1px solid rgba(245,245,245,.12); background:#151515;">
+            <sc-if value="{{ pi.isImg }}" hint-placeholder-val="{{ false }}"><img src="{{ pi.img }}" alt="{{ pi.alt }}" loading="lazy" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 25%; display:block;"></sc-if>
+            <sc-if value="{{ pi.video }}" hint-placeholder-val="{{ false }}"><video ref="{{ pi.vref }}" autoplay="" muted="" loop="" playsinline="" preload="metadata" aria-label="{{ pi.cap }}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;"></video></sc-if>
+            <div style="position:absolute; inset:0; pointer-events:none; background:linear-gradient(to top, rgba(10,10,10,.7) 0%, rgba(10,10,10,0) 32%);"></div>
+            <figcaption style="position:absolute; left:14px; right:14px; bottom:12px; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:22px; line-height:1; color:#f5f5f5;">{{ pi.cap }}</figcaption>
+          </figure>
+        </sc-for>
+      </div>
+      <div data-reveal="" style="margin-top:clamp(96px,12vw,160px);">
+        <h2 style="margin:0; font-family:'Cormorant Garamond',serif; font-weight:500; font-size:clamp(56px,11vw,176px); line-height:.88; text-transform:uppercase;">Avant. <span style="font-style:italic; text-transform:none; color:#d9d9d9; font-weight:400;">après.</span></h2>
       </div>
       <div data-reveal="" style="margin-top:clamp(48px,6vw,80px); display:grid; grid-template-columns:{{ bookCols }}; gap:14px;">
         <sc-for list="{{ book }}" as="bk" hint-placeholder-count="4">
@@ -334,7 +354,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;ville&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Nîmes&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;adresse&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;206 rue Henri Moissant&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;cp&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;30000&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;tel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;06 12 98 44 56&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;instagram&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;glammbymarwa&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;tiktok&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;glammbymarwa&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;snapchat&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;glammbymarwa&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;},&quot;depuis&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;2025&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fiche cliente&quot;}}">
 class Component extends DCLogic {
-  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1280, tab: 0, bar: false, hb: -1, wi: 0 };
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1280, tab: 0, bar: false, hb: -1, wi: 0, pf: 0 };
 
   componentDidMount() {
     this.onR = () => { this.setState({ w: window.innerWidth }); this.onS && this.onS(); };
@@ -404,7 +424,7 @@ class Component extends DCLogic {
 
   renderVals() {
     const c = this.cfg();
-    const { w, tab, bar, hb } = this.state;
+    const { w, tab, bar, hb, pf } = this.state;
     const isDesk = w >= 1000, isTab = w >= 640, isMob = !isDesk;
     const ph = (v, label, dark) => v || React.createElement('span', { style: { borderBottom: '1px dotted ' + (dark ? '#0a0a0a' : '#d9d9d9'), color: 'inherit' } }, label);
 
@@ -421,8 +441,7 @@ class Component extends DCLogic {
     const presta = [
       { area: 'a', tab: 0, num: 'N°01', name: 'La mariée', video: 'assets/mariee.mp4', ph: 'Photo à venir — make-up mariée', desc: 'Essai en amont, maquillage du jour J, teint lumineux qui tient de la cérémonie à la soirée.' },
       { area: 'b', tab: 1, num: 'N°02', name: 'Invitée', video: 'assets/glam-soiree.mp4', ph: 'Photo à venir — invitée', desc: 'Teint travaillé, regard intense, faux-cils, pour un mariage, un gala ou une soirée.' },
-      // shortcut: vidéo shooting gardée en attendant le gros plan brow lift de Marwa
-      { area: 'c', tab: 2, num: 'N°03', name: 'Brow lift et lash lift', video: 'assets/shooting.mp4', ph: 'Photo à venir — brow lift', desc: 'Restructuration des sourcils et rehaussement de cils.' },
+      { area: 'c', tab: 2, num: 'N°03', name: 'Brow lift et lash lift', video: 'assets/brow-lift.mp4', ph: 'Photo à venir — brow lift', desc: 'Restructuration des sourcils et rehaussement de cils.' },
       { area: 'd', tab: 3, num: 'N°04', name: 'Cours d\'auto-maquillage', video: 'assets/cours.mp4', ph: 'Photo à venir — cours', desc: 'Apprendre les bons gestes et les bons produits pour son visage, en solo ou entre amies.' },
     ].map((p) => ({
       ...p,
@@ -454,6 +473,35 @@ class Component extends DCLogic {
     });
     const items = TABS[tab].items.map((it) => ({ ...it, hasB: !!it.b, hasD: !!it.d, hasDur: !!it.dur }));
 
+    // Portfolio (photos et vidéos envoyées par Marwa le 23/12/2026). big : occupe 2 rangées.
+    const PORTFOLIO = [
+      { n: 'Maquillages', items: [
+        { video: 'assets/pf-mariee-video.mp4', cap: 'Mariée', big: true },
+        { img: 'assets/pf-mariee-1.webp', cap: 'Mariée', alt: 'Maquillage mariée avec voile en dentelle' },
+        { img: 'assets/pf-invitee-1.webp', cap: 'Invitée', alt: 'Maquillage invitée, teint lumineux et chignon' },
+        { img: 'assets/pf-mariee-2.webp', cap: 'Mariée', alt: 'Maquillage mariée, regard doré et voile' },
+        { img: 'assets/pf-mariee-3.webp', cap: 'Mariée', alt: 'Maquillage mariée, eye-liner et lèvres nude' },
+        { img: 'assets/pf-invitee-2.webp', cap: 'Invitée', alt: 'Maquillage invitée pour un mariage' },
+        { img: 'assets/pf-mariee-4.webp', cap: 'Mariée', alt: 'Maquillage mariée naturel et glowy' },
+      ] },
+      { n: 'Beauté du regard', items: [
+        { video: 'assets/brow-lift.mp4', cap: 'Brow lift & lash lift' },
+        { img: 'assets/pf-regard-3.webp', cap: 'Lash lift', alt: 'Rehaussement de cils, gros plan' },
+        { video: 'assets/pf-regard-1.mp4', cap: 'Brow lift' },
+        { img: 'assets/pf-regard-2.webp', cap: 'Brow lift', alt: 'Sourcils restructurés après un brow lift' },
+      ] },
+    ];
+    const pfTabs = PORTFOLIO.map((t, i) => ({
+      name: t.n, count: t.items.length, active: i === pf ? 'true' : 'false',
+      onClick: () => this.setState({ pf: i }),
+      bg: i === pf ? '#ffffff' : '#0a0a0a', fg: i === pf ? '#0a0a0a' : '#f5f5f5',
+      border: '1px solid ' + (i === pf ? '#ffffff' : 'rgba(245,245,245,.12)'),
+    }));
+    const pfItems = PORTFOLIO[pf].items.map((it) => ({
+      ...it, isImg: !!it.img, vref: it.video ? setV(it.video) : undefined,
+      ratio: it.big ? 'auto' : '3/4', row: it.big ? 'span 2' : 'auto',
+    }));
+
     const BOOK = [
       ['Avant / après', 'assets/book-4.mp4', true], ['Avant / après', 'assets/book-2.mp4'], ['Avant / après', 'assets/book-3.mp4'], ['Avant / après', 'assets/book-1.mp4', true],
     ];
@@ -469,7 +517,7 @@ class Component extends DCLogic {
     }));
 
     return {
-      isDesk, isMob,
+      isDesk, isMob, pfTabs, pfItems,
       tiktokHref: c.tiktok ? 'https://www.tiktok.com/@' + c.tiktok : '#book',
       snapHref: c.snap ? 'https://www.snapchat.com/add/' + c.snap : '#book',
       socialWord: React.createElement('span', { key: this.state.wi, style: { display: 'inline-block', color: '#ffffff', borderBottom: '1px solid rgba(255,255,255,.5)', animation: 'wordIn .7s cubic-bezier(.2,.7,.2,1) both', transformOrigin: '50% 100%' } }, ['Instagram', 'TikTok', 'Snapchat'][this.state.wi]),
